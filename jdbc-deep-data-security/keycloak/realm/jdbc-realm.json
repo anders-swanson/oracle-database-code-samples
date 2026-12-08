@@ -1,0 +1,128 @@
+{
+  "realm": "jdbc",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "SALES_NONE"
+      },
+      {
+        "name": "SALES_US"
+      },
+      {
+        "name": "SALES_CA"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "jdbc-deep-sec-cli",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "jdbc-deep-sec-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "jdbc-deep-sec-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "data-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "jdbc-deep-sec-api",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "secret": "LocalJdbcClientSecret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "jdbc-db",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "jdbc-db",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "sales-none",
+      "enabled": true,
+      "firstName": "Lab",
+      "lastName": "User",
+      "email": "sales-none@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "SALES_NONE"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "LocalSales12345",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "sales-us",
+      "enabled": true,
+      "firstName": "Lab",
+      "lastName": "User",
+      "email": "sales-us@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "SALES_US"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "LocalSales12345",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "sales-ca",
+      "enabled": true,
+      "firstName": "Lab",
+      "lastName": "User",
+      "email": "sales-ca@example.com",
+      "emailVerified": true,
+      "realmRoles": [
+        "SALES_CA"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "LocalSales12345",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

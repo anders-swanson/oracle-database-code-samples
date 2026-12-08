@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    oracleucp:
+      connection-properties:
+        "[oracle.jdbc.provider.endUserSecurityContext]": ojdbc-provider-spring-end-user-security-context
+        "[oracle.jdbc.provider.endUserSecurityContext.registrationId]": database
+  security:
+    oauth2:
+      client:
+        registration:
+          database:
+            # Provider 1.1.0 passes this scope to Spring Security's client registration builder.
+            scope: profile
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      # Each request reads through Oracle AI Database's data grants.
+      "[hibernate.cache.use_second_level_cache]": false
+      "[hibernate.cache.use_query_cache]": false

@@ -1,0 +1,51 @@
+server:
+  address: 127.0.0.1
+  port: 8180
+
+demo:
+  jdbc:
+    url: jdbc:oracle:thin:@tcps://localhost:1528/freepdb1?ssl_server_dn_match=true
+    username: jdbc_deepsec_app
+    password: LocalJdbc12345
+  keycloak:
+    issuer: https://localhost:8181/realms/jdbc
+
+spring:
+  datasource:
+    url: ${demo.jdbc.url}
+    username: ${demo.jdbc.username}
+    password: ${demo.jdbc.password}
+    # Select Spring Boot's UCP configuration so it binds the oracleucp settings.
+    type: oracle.ucp.jdbc.PoolDataSource
+    oracleucp:
+      connection-factory-class-name: oracle.jdbc.pool.OracleDataSource
+      connection-pool-name: jdbc-deep-data-security
+      initial-pool-size: 1
+      max-pool-size: 10
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${demo.keycloak.issuer}
+          jwk-set-uri: ${demo.keycloak.issuer}/protocol/openid-connect/certs
+          audiences: jdbc-deep-sec-api
+      client:
+        provider:
+          keycloak:
+            token-uri: ${demo.keycloak.issuer}/protocol/openid-connect/token
+        registration:
+          database:
+            provider: keycloak
+            client-id: jdbc-deep-sec-api
+            client-secret: LocalJdbcClientSecret
+            authorization-grant-type: client_credentials
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!jpa"
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
+      - org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration

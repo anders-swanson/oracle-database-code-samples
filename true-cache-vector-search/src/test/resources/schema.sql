@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS sample_vectors (
+    id NUMBER(10) PRIMARY KEY,
+    embedding VECTOR(512, FLOAT32) NOT NULL
+);

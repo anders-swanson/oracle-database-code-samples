@@ -102,6 +102,7 @@
         <module>spring-vault-oracle-app</module>
         <module>support-ticket-intelligence</module>
         <module>testcontainers</module>
+        <module>true-cache-vector-search</module>
         <module>txeventq-examples</module>
         <module>txeventq-fraud-detection</module>
         <module>txeventq-multidb-replication</module>
